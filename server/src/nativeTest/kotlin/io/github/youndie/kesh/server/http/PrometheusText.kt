@@ -124,7 +124,7 @@ object PrometheusText {
             require(buckets.last().first == Double.POSITIVE_INFINITY) { "$family$labels: no +Inf bucket" }
             val count = group.single { it.name == "${family}_count" }.value
             require(buckets.last().second == count) { "$family$labels: +Inf ${buckets.last().second} != count $count" }
-            group.single { it.name == "${family}_sum" }
+            require(group.count { it.name == "${family}_sum" } == 1) { "$family$labels: expected exactly one _sum" }
         }
     }
 }
