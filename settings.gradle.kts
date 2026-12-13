@@ -2,9 +2,9 @@ rootProject.name = "kesh"
 
 pluginManagement {
     repositories {
-        gradlePluginPortal()
-        mavenCentral()
-
+        // First, and filtered: an error from any repository in front of it (Central answers GitHub
+        // runners 429) fails the plugin lookup as "was not found", with no status code, though the
+        // plugin is right here. See sborka's docs/migration.md.
         // Written out by hand because `pluginManagement` is evaluated before sborka's settings plugin,
         // which is itself fetched through it. Filtered so that an unreachable portfolio repository
         // fails only the artefacts it serves, not every dependency. Goes away when sborka and kore
@@ -13,6 +13,9 @@ pluginManagement {
             name = "wip-snapshots"
             content { includeGroupByRegex("io\\.github\\.youndie.*") }
         }
+        gradlePluginPortal()
+        mavenCentral()
+
     }
 }
 
