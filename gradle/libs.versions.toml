@@ -5,7 +5,7 @@
 [versions]
 # The build conventions. The same number as the settings plugin in settings.gradle.kts, so the
 # conventions and the catalog they were released with are one tested combination.
-sborka = "0.5.0.142"
+sborka = "0.5.0.153"
 
 # Ordered shutdown and probes. On the portfolio's repository, not on Maven Central. 0.1.4 is the
 # latest published; it depends on kotlinx-coroutines 1.11.0 and kotlin-stdlib 2.4.10, both of which
@@ -31,4 +31,5 @@ kompot-realtime-redis = { module = "io.github.youndie.kompot:kompot-realtime-red
 [plugins]
 sborkaKmp = { id = "io.github.youndie.sborka.kmp", version.ref = "sborka" }
 sborkaLint = { id = "io.github.youndie.sborka.lint", version.ref = "sborka" }
+sborkaMutation = { id = "io.github.youndie.sborka.mutation", version.ref = "sborka" }
 sborkaNativeService = { id = "io.github.youndie.sborka.native-service", version.ref = "sborka" }

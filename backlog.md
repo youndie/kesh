@@ -38,9 +38,11 @@ A stage is a field on the item, not a directory.
 
 <!-- BEGIN INDEX -->
 
-## Open (0)
+## Open (1)
 
-No open tasks.
+| Task | | Priority | Size | Blocked by |
+|---|---|---|---|---|
+| [B-33](docs/backlog/B-33-mutation-survivors.md) `[ ]` | What the first kaputt run left alive in resp, store and snapshot | P3 | M | - |
 
 ## Closed (32)
 

@@ -61,6 +61,20 @@ The checks run at the docs-bootstrap version pinned by the `uses: youndie/docs-b
 in `.github/workflows/check.yaml`; the Makefile reads that line and fetches the same tag, so CI and a
 local run check with the same scripts.
 
+## Mutation testing
+
+`resp`, `store`, `snapshot` and `server` apply sborka's `io.github.youndie.sborka.mutation` convention. It brings in [kaputt](https://github.com/youndie/kaputt) and pins its version. Nothing is instrumented until `mutationTest` is named. When it is, only lines changed since `origin/main` get mutants, and each mutant runs only the unit tests that reach it:
+
+```bash
+./gradlew :resp:mutationTest -Pmutation.targets=jvm
+```
+
+Two limits:
+- `server` is `linuxX64`-only, so its run needs a Linux host.
+- The conformance harness is out of kaputt's reach: it is another module and talks to a running server.
+
+The first run's survivors are in [B-33](backlog/B-33-mutation-survivors.md).
+
 ## Coverage map
 
 The list below is **checked** against the files on disk: a document missing here, or an entry with
