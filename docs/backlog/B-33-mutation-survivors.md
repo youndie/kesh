@@ -17,11 +17,10 @@ The last four `fix:` commits are all in `server`, which builds only for `linuxX6
 
 ```bash
 LOCAL=1 ./gradlew --no-configuration-cache :store:mutationTest \
-  -Pmutation.since=$(git rev-list --max-parents=0 HEAD) -Pmutation.targets=jvm \
-  "-Pmutation.excludeTests=ActiveExpiryTest.keys never read again are gone within two seconds,EvictionTest.the random policies evict until under the limit and no further"
+  -Pmutation.since=$(git rev-list --max-parents=0 HEAD) -Pmutation.targets=jvm
 ```
 
-The two excluded `store` tests are time-bounded. They pass on their own and under instrumentation, and fail only while kaputt records coverage: the recorder slows the guarded loops past their limits (youndie/kaputt#17).
+The table below was taken with two time-bounded `store` tests excluded (`ActiveExpiryTest`, the random-eviction test of `EvictionTest`). They failed only while kaputt recorded coverage: the recorder slowed the guarded loops past their limits (youndie/kaputt#17). kaputt 0.1.0.21, through sborka 0.5.0.158, records a hit as one store and both pass in the coverage run, so the command above has no exclusion.
 
 | module | mutants | killed | timed out | survived | never executed | time |
 |---|---|---|---|---|---|---|
